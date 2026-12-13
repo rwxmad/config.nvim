@@ -18,8 +18,11 @@ map('n', '<leader>w', '<cmd>w<CR>')
 -- Quit nvim like :q command
 map('n', '<leader>q', '<cmd>q<CR>', { silent = true })
 
--- Turn off search highlight
-map('n', '<leader><space>', '<cmd>nohlsearch<CR>')
+-- Turn off search highlight and clear multicursors
+map('n', '<leader><space>', function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+end, { desc = 'Clear hlsearch and multicursors' })
 
 -- Delete a word backwards
 map('n', 'db', 'vb"_d')
