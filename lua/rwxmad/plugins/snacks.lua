@@ -16,7 +16,7 @@ return {
       git = {},
       words = {},
       notifier = {},
-      explorer = {},
+      explorer = { replace_netrw = false },
       picker = {
         sources = {
           files = {
