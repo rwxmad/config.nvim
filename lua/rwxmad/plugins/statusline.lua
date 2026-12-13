@@ -50,13 +50,9 @@ return {
             },
             {
               function()
-                local mode = require('noice').api.status.mode.get()
-                if mode and mode:match('^recording') then
-                  return mode
-                end
-                return ''
+                local reg = vim.fn.reg_recording()
+                return reg ~= '' and ('recording @' .. reg) or ''
               end,
-              cond = require('noice').api.status.mode.has,
               color = { fg = Snacks.util.color('Statement') },
             },
           },
