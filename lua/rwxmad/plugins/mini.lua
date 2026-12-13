@@ -44,11 +44,18 @@ return {
     config = function()
       local bracketed = require('mini.bracketed')
       bracketed.setup({
+        -- builtin since 0.11: [b ]b, [q ]q, [l ]l, [d ]d
+        buffer = { suffix = '' },
+        quickfix = { suffix = '' },
+        location = { suffix = '' },
+        diagnostic = { suffix = '' },
+        -- conflicts with 0.13: [C ]C jump between multicursors
+        comment = { suffix = '' },
+        -- conflicts with builtin visual [n ]n [N ]N (treesitter node selection)
+        treesitter = { suffix = '' },
         file = { suffix = '' },
         window = { suffix = '' },
-        quickfix = { suffix = '' },
         yank = { suffix = '' },
-        treesitter = { suffix = 'n' },
       })
     end,
   },
